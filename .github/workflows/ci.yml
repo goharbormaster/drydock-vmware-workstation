@@ -25,17 +25,17 @@ jobs:
           # (git <2.47: init.defaultHash, >=2.47: init.defaultObjectFormat).
           git config --global init.defaultObjectFormat sha256
           git config --global init.defaultHash sha256
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           path: drydock
       - name: Checkout HarborMaster SDK
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           repository: goharbormaster/harbormaster
           path: harbormaster
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: drydock/go.mod
           cache: true
