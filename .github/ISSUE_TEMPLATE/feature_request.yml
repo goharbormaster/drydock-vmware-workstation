@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an enhancement for the VMware Workstation drydock
+title: "[VMware Workstation drydock]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Please check existing issues
+        first - your use case may already be tracked or partly covered.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that is hard or impossible today? (The problem, not yet the solution.)
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would solve the problem, from your point of view (drydock fields, behavior, API shape...).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use today, related tools, or other approaches you ruled out.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Links, references to similar features in other tools, or anything else relevant.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: HarborMaster documentation
+    url: https://github.com/goharbormaster/harbormaster/tree/main/docs
+    about: Drydock SDK guide, settings, and the HarborMaster docs.
+  - name: HarborMaster repository
+    url: https://github.com/goharbormaster/harbormaster
+    about: The host application this drydock plugs into.

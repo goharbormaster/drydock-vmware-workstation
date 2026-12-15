@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible problem with the VMware Workstation drydock
+title: "[VMware Workstation drydock]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check existing issues
+        first, and fill in the sections below - steps to reproduce are the most valuable part.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, including the HarborMaster version, drydock connection fields (redact secrets!), and cluster definition if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >
+        Relevant server log lines (redact tokens/passwords!) and the job log from the cluster page.
+        The plugin writes structured logs to stderr, mirrored into the job log.
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: HarborMaster version (or git commit), OS/arch, VMware Workstation version/setup details.
+      placeholder: "HarborMaster 1.0.0, windows/amd64, VMware Workstation Pro <version>, vmrest on 127.0.0.1:8697"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag & drop screenshots into this box if they help explain the problem.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else relevant (cluster size, template used, recent config changes).

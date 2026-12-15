@@ -1,0 +1,26 @@
+name: Dependabot auto-merge
+
+# Merges Dependabot GitHub Actions patch/minor PRs automatically once
+# the required CI checks pass (branch rulesets still gate the merge).
+# Only the github-actions ecosystem auto-merges — Go, npm, and Docker
+# updates stay manual. Major version bumps always stay manual.
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/github_actions/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: dependabot/fetch-metadata@v2
+        id: meta
+      - name: Auto-merge GitHub Actions patch & minor updates
+        if: contains(fromJSON('["patch", "minor"]'), steps.meta.outputs.update-type)
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

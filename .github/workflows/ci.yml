@@ -1,0 +1,62 @@
+name: CI
+
+env:
+  # SHA-256 repos: checkout must init a SHA-256 repo;
+  # the runner git defaults to SHA-1 ('mismatched algorithms').
+  GIT_DEFAULT_OBJECT_FORMAT: sha256
+  GIT_DEFAULT_HASH: sha256
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: "VMware Workstation drydock (vet, race tests, cross-builds)"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Init git for SHA-256
+        run: |
+          # Runner git defaults to SHA-1 repos; SHA-256 remotes reject
+          # that ('mismatched algorithms'). Cover both config names
+          # (git <2.47: init.defaultHash, >=2.47: init.defaultObjectFormat).
+          git config --global init.defaultObjectFormat sha256
+          git config --global init.defaultHash sha256
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: drydock
+      - name: Checkout HarborMaster SDK
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          repository: goharbormaster/harbormaster
+          path: harbormaster
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: drydock/go.mod
+          cache: true
+      - name: Point replace at the SDK checkout
+        working-directory: drydock
+        run: go mod edit -replace github.com/goharbormaster/harbormaster=../harbormaster
+      - name: gofmt
+        working-directory: drydock
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        working-directory: drydock
+        run: go vet ./...
+      - name: test (race)
+        working-directory: drydock
+        run: go test -race ./...
+      - name: cross-builds
+        working-directory: drydock
+        run: |
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -o /tmp/vmware-workstation.hdp .
+          CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -trimpath -o /tmp/vmware-workstation-windows-arm64.hdp .
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o /tmp/vmware-workstation-linux-arm64.hdp .
+          test -s /tmp/vmware-workstation.hdp
+          test -s /tmp/vmware-workstation-linux-arm64.hdp
+          test -s /tmp/vmware-workstation-windows-arm64.hdp
