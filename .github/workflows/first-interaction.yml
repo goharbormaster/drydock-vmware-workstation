@@ -1,0 +1,40 @@
+name: First interaction
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            👋 Thanks for opening your first issue in HarborMaster!
+
+            A few quick pointers:
+            - Setup/configuration questions are often answered in the
+              [documentation](https://github.com/goharbormaster/harbormaster/tree/main/docs)
+              or [Discussions](https://github.com/orgs/goharbormaster/discussions)
+            - Please redact secrets, tokens, kubeconfigs, and private
+              keys from anything you paste here
+            - HarborMaster is maintained by a single human on a
+              best-effort basis — thanks for your patience
+
+          pr-message: |
+            👋 Thanks for opening your first pull request in HarborMaster!
+
+            A few quick pointers:
+            - Please make sure the PR template checklist is complete
+              (tests, docs/changelog where behavior changed)
+            - CI will run automatically — a green run helps review go faster
+            - HarborMaster is maintained by a single human on a
+              best-effort basis — thanks for your contribution and patience
