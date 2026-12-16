@@ -1,5 +1,7 @@
 # VMware Workstation Drydock
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 Deploys and manages Kubernetes cluster virtual machines on a local **VMware Workstation Pro** instance via the `vmrest` REST API.
 
 > **Note:** Intended for local development and lab environments.
@@ -80,3 +82,16 @@ A legacy deployment-wide `additional.disksControllerType` value is still honored
 ## Build & install
 
 Built by `cmd/tools/buildplugins` into `plugins/drydocks/<os>/<arch>/vmware-workstation.hdp` (+ this README as `vmware-workstation.md`) like every plugin, or upload the binary in the Drydocks view / `harbormaster drydock install`. The plugin talks to a local `vmrest` service, so it normally runs on the same host (or a reachable vmrest endpoint) as HarborMaster.
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!

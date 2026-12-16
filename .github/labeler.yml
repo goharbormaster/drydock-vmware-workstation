@@ -1,0 +1,34 @@
+# Path-based PR labels (actions/labeler v5).
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "README.md"
+          - "CONTRIBUTING.md"
+          - "SECURITY.md"
+          - "SUPPORT.md"
+          - "CODE_OF_CONDUCT.md"
+          - "AGENTS.md"
+          - "CHANGELOG.md"
+          - "changelogs/**"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+
+plugin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.go"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*_test.go"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "go.mod"
+          - "go.sum"

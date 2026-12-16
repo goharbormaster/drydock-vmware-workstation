@@ -1,0 +1,48 @@
+name: Stale
+
+# Weekly housekeeping: warn on inactive issues/PRs, then close them
+# after a grace period if still inactive. HarborMaster is maintained
+# by a single human — this keeps the backlog honest without manual
+# gardening. `pinned` and `security` items are exempt.
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # Mondays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Mark stale issues and PRs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: 60
+          days-before-pr-close: 14
+          stale-issue-message: |
+            This issue has been inactive for a while and will be closed
+            in 14 days if there is no new activity. If it is still
+            relevant, please comment (or add the `pinned` label via a
+            maintainer) to keep it open — reopening is always welcome
+            with new information.
+          stale-pr-message: |
+            This pull request has been inactive for a while and will be
+            closed in 14 days if there is no new activity. If the work
+            is still in progress, please comment to keep it open —
+            reopening is always welcome.
+          close-issue-message: |
+            Closing this inactive issue. If it is still relevant,
+            please reopen with new information — thanks for understanding.
+          close-pr-message: |
+            Closing this inactive pull request. Feel free to reopen
+            with a refreshed branch if the work is still wanted —
+            thanks for contributing.
+          exempt-issue-labels: "pinned,security"
+          exempt-pr-labels: "pinned,security,work-in-progress"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
