@@ -25,6 +25,12 @@ on:
       - ".all-contributorsrc"
       - "LICENSE"
 
+# Cancel superseded PR runs (new commits on the same PR); branch/tag
+# pushes and publishes are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
