@@ -7,8 +7,23 @@ env:
   GIT_DEFAULT_HASH: sha256
 
 on:
+  # Docs-only changes (markdown, changelogs, contributor metadata)
+  # skip CI — no plugin code is affected. Any code/workflow change
+  # in the same push/PR still triggers the full suite.
   push:
+    paths-ignore:
+      - "*.md"
+      - "**/*.md"
+      - "changelogs/**"
+      - ".all-contributorsrc"
+      - "LICENSE"
   pull_request:
+    paths-ignore:
+      - "*.md"
+      - "**/*.md"
+      - "changelogs/**"
+      - ".all-contributorsrc"
+      - "LICENSE"
 
 permissions:
   contents: read
