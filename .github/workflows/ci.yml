@@ -9,8 +9,11 @@ env:
 on:
   # Docs-only changes (markdown, changelogs, contributor metadata)
   # skip CI — no plugin code is affected. Any code/workflow change
-  # in the same push/PR still triggers the full suite.
+  # in the same push/PR still triggers the full suite. push is limited
+  # to long-lived branches so PR branches do not run twice
+  # (push + pull_request on the same commits).
   push:
+    branches: [main, "release/**"]
     paths-ignore:
       - "*.md"
       - "**/*.md"
