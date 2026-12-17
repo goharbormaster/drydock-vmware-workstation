@@ -5,7 +5,7 @@ version. This file routes to the current version.
 
 ## Current version
 
-**[1.0.0](changelogs/1.0.0.md)** — initial release
+**[1.0.1](changelogs/1.0.1.md)** - patch release
 
 ## Keeping the changelog current
 

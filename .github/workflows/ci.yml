@@ -62,7 +62,12 @@ jobs:
           cache: true
       - name: Point replace at the SDK checkout
         working-directory: drydock
-        run: go mod edit -replace github.com/goharbormaster/harbormaster=../harbormaster
+        run: |
+          go mod edit -replace github.com/goharbormaster/harbormaster=../harbormaster
+          # The SDK checkout may be ahead of the released module in
+          # go.mod (e.g. dependency bumps on main); re-tidy here so
+          # MVS picks those requirements up (workspace only).
+          go mod tidy
       - name: gofmt
         working-directory: drydock
         run: test -z "$(gofmt -l .)"
