@@ -23,6 +23,7 @@ jobs:
   release:
     name: "Release VMware Workstation drydock binaries"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Init git for SHA-256
         run: |
@@ -31,7 +32,7 @@ jobs:
           # (git <2.47: init.defaultHash, >=2.47: init.defaultObjectFormat).
           git config --global init.defaultObjectFormat sha256
           git config --global init.defaultHash sha256
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: drydock
           ref: ${{ inputs.tag }}
@@ -39,12 +40,12 @@ jobs:
           # reject fetch-by-OID with "couldn't find remote ref").
           fetch-depth: 0
       - name: Checkout HarborMaster SDK
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: goharbormaster/harbormaster
           path: harbormaster
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: drydock/go.mod
           cache: true
@@ -68,12 +69,42 @@ jobs:
           (cd dist && sha256sum * > ../checksums.txt)
           cp README.md dist/ 2>/dev/null || true
           ls -l dist
+      - name: Prepare release notes
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="${tag#v}"
+          base="${version%%-*}"
+          notes="drydock/changelogs/${version}.md"
+          if [ ! -f "$notes" ]; then notes="drydock/changelogs/${base}.md"; fi
+          if [ ! -f "$notes" ]; then
+            echo "::warning::no changelog for ${version}; GitHub generates the notes"
+            exit 0
+          fi
+          {
+            if [[ "$version" == *-* ]]; then
+              printf '> **Release candidate** (`%s`) - pre-release build, not the final release.\n\n' "$tag"
+            fi
+            grep -v '^# ' "$notes" | grep -v '^\*\*Release date:\*\*'
+          } > release-notes.md
+          # Relative doc paths break in a release body, which has no
+          # repository context: images point at the tagged raw files, every
+          # other relative link at the tagged repository tree (the changelog
+          # lives in changelogs/, so ../ is the repo root).
+          sed -i -E \
+            -e "s#\]\(\.\./assets/#](https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${tag}/assets/#g" \
+            -e "s#\]\(\.\./#](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/#g" \
+            -e "s#\]\((docs|changelogs|deploy)/#](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/\1/#g" \
+            -e "s#\]\(([A-Za-z0-9_.-]+\.(md|json|ya?ml|png|gif|svg))\)#](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/\1)#g" \
+            release-notes.md
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           name: harbormaster-vmware-workstation ${{ inputs.tag || github.ref_name }}
-          generate_release_notes: true
+          # Changelog-based notes when one exists, GitHub's generated
+          # notes otherwise.
+          generate_release_notes: ${{ hashFiles('release-notes.md') == '' }}
+          body_path: ${{ hashFiles('release-notes.md') != '' && 'release-notes.md' || '' }}
           fail_on_unmatched_files: true
           files: |
             drydock/dist/*

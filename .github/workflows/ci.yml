@@ -7,19 +7,10 @@ env:
   GIT_DEFAULT_HASH: sha256
 
 on:
-  # Docs-only changes (markdown, changelogs, contributor metadata)
-  # skip CI — no plugin code is affected. Any code/workflow change
-  # in the same push/PR still triggers the full suite. push is limited
-  # to long-lived branches so PR branches do not run twice
-  # (push + pull_request on the same commits).
-  push:
-    branches: [main, "release/**"]
-    paths-ignore:
-      - "*.md"
-      - "**/*.md"
-      - "changelogs/**"
-      - ".all-contributorsrc"
-      - "LICENSE"
+  # PR-only: branch pushes do not run CI; tag pushes run the release
+  # workflow. Docs-only changes (markdown, changelogs, contributor
+  # metadata) skip CI too — no plugin code is affected. Any code/workflow
+  # change in the same PR still triggers the full suite.
   pull_request:
     paths-ignore:
       - "*.md"
@@ -41,6 +32,7 @@ jobs:
   build:
     name: "VMware Workstation drydock (vet, race tests, cross-builds)"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Init git for SHA-256
         run: |
@@ -49,17 +41,17 @@ jobs:
           # (git <2.47: init.defaultHash, >=2.47: init.defaultObjectFormat).
           git config --global init.defaultObjectFormat sha256
           git config --global init.defaultHash sha256
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           path: drydock
       - name: Checkout HarborMaster SDK
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           repository: goharbormaster/harbormaster
           path: harbormaster
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: drydock/go.mod
           cache: true

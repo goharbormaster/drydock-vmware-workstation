@@ -16,7 +16,7 @@ jobs:
     if: github.actor == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/github_actions/')
     runs-on: ubuntu-latest
     steps:
-      - uses: dependabot/fetch-metadata@v2
+      - uses: dependabot/fetch-metadata@v3
         id: meta
       - name: Auto-merge GitHub Actions patch & minor updates
         if: contains(fromJSON('["patch", "minor"]'), steps.meta.outputs.update-type)
