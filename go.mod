@@ -3,7 +3,7 @@ module github.com/goharbormaster/harbormaster-vmware-workstation
 go 1.27.0
 
 require (
-	github.com/goharbormaster/harbormaster v1.0.0
+	github.com/goharbormaster/harbormaster v1.0.2
 	github.com/hashicorp/go-plugin v1.8.0
 )
 
