@@ -18,10 +18,10 @@ jobs:
   welcome:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/first-interaction@v1
+      - uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
             👋 Thanks for opening your first issue in HarborMaster!
 
             A few quick pointers:
@@ -33,7 +33,7 @@ jobs:
             - HarborMaster is maintained by a single human on a
               best-effort basis — thanks for your patience
 
-          pr-message: |
+          pr_message: |
             👋 Thanks for opening your first pull request in HarborMaster!
 
             A few quick pointers:
