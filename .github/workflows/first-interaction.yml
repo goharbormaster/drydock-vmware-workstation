@@ -17,6 +17,9 @@ permissions:
 jobs:
   welcome:
     runs-on: ubuntu-latest
+    # Never greet the maintainer: the action's search-index check makes
+    # every new PR look like a first one.
+    if: github.actor != 'JoePeach88'
     steps:
       - uses: actions/first-interaction@v3
         with:
