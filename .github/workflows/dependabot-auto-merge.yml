@@ -4,6 +4,9 @@ name: Dependabot auto-merge
 # the required CI checks pass (branch rulesets still gate the merge).
 # Only the github-actions ecosystem auto-merges — Go, npm, and Docker
 # updates stay manual. Major version bumps always stay manual.
+# The permissions block below raises Dependabot's read-only default
+# token (auto-merge is enabled on the repo), so pull_request is enough
+# and the dangerous pull_request_target trigger is not needed.
 
 on: pull_request
 
