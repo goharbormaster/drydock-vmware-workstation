@@ -18,8 +18,13 @@ jobs:
   welcome:
     runs-on: ubuntu-latest
     # Never greet the maintainer: the action's search-index check makes
-    # every new PR look like a first one.
-    if: github.actor != 'JoePeach88'
+    # every new PR look like a first one. Skip fork PRs too: they get a
+    # read-only token, so the welcome comment would fail (no fork PRs are
+    # taken here). Issue events have no pull_request context.
+    if: >-
+      github.actor != 'JoePeach88' &&
+      (github.event_name == 'issues' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     steps:
       - uses: actions/first-interaction@v3
         with:
